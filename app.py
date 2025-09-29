@@ -3,7 +3,6 @@ from PIL import Image
 from classify import classify_fruit
 import pathlib
 
-# Set page configuration
 st.set_page_config(
     page_title="FreshFruit AI - Fruit Freshness Classifier",
     page_icon="🍏",
@@ -16,7 +15,6 @@ if 'uploaded_filename' not in st.session_state:
     st.session_state.results = None
     st.session_state.classified = False
 
-# Load and inject global CSS
 css_path = pathlib.Path(__file__).parent / "styles.css"
 css = css_path.read_text()
 st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
@@ -38,17 +36,14 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# Create columns for the main content
 col1, col2 = st.columns(2)
 
-# Store state
 if 'classified' not in st.session_state:
     st.session_state.classified = False
     
 if 'results' not in st.session_state:
     st.session_state.results = None
 
-# Custom upload card
 with col1:
     st.markdown("""
     <div class="card">
@@ -62,24 +57,21 @@ with col1:
         label_visibility="collapsed"
     )
 
-    # If a new file is uploaded, reset previous results
     if uploaded_file is not None:
         if st.session_state.uploaded_filename != uploaded_file.name:
             st.session_state.uploaded_filename = uploaded_file.name
             st.session_state.results = None
             st.session_state.classified = False
 
-        # Show preview
         image = Image.open(uploaded_file)
         st.image(image, use_container_width=True)
 
-        # Classify button next to preview
+
         if st.button("Classify Fruit", key="classify_btn"):
             with st.spinner("Analyzing..."):
                 st.session_state.results = classify_fruit(image)
                 st.session_state.classified = True
 
-# Results card
 with col2:
     if not st.session_state.classified:
         st.markdown(
@@ -94,10 +86,9 @@ with col2:
         )
     else:
         results = st.session_state.results
-        freshness = results["freshness"]  # "fresh" / "mild" / "rotten"
+        freshness = results["freshness"] 
         conf = round(results["confidence"], 2)
 
-        # map each label to an icon and CSS class
         icon_map = {
             "fresh":    ("✓", "fresh-icon"),
             "mild":     ("●", "mild-icon"),
@@ -140,9 +131,6 @@ with col2:
         </div>
         """, unsafe_allow_html=True)
 
-
-
-# Footer
 st.markdown("""
 <div class="footer">
     © 2025 FreshFruit AI • Powered by Streamlit

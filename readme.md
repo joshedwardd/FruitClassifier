@@ -20,7 +20,7 @@ A simple local Streamlit application that uses a Keras MobileNetV2 model to clas
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/your-username/fruit-freshness-streamlit.git
+   git clone https://github.com/your-username/FruitClassiier.git
    cd fruit-freshness-streamlit
    ```
 
